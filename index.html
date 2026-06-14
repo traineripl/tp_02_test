@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,12 +6,12 @@
   <title>SPA Accessibilité Lab</title>
 
   <style>
-    /* ✅ contraste corrigé */
+    /* ❌ ERREUR 1 : contraste insuffisant */
     .title {
-      color: #222;
+      color: #777; /* trop clair sur fond blanc */
     }
 
-    /* ✅ bouton accessible + focus visible */
+    /* ❌ ERREUR 2 : bouton sans focus visible */
     button {
       background: #ccc;
       border: none;
@@ -18,42 +19,30 @@
     }
 
     button:focus {
-      outline: 3px solid #000;
-      outline-offset: 2px;
-    }
-
-    /* bonus : input focus visible */
-    input:focus {
-      outline: 2px solid #000;
+      outline: none; /* suppression focus clavier */
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ✅ landmark principal -->
-  <header>
+  <!-- ❌ ERREUR 3 : pas de landmark -->
+  <div class="header">
     <h1 class="title">Bienvenue sur la SPA</h1>
-  </header>
+  </div>
 
-  <!-- ✅ input avec label -->
-  <main>
-    <div>
-      <label for="username">Nom utilisateur</label>
-      <input id="username" type="text" placeholder="Nom utilisateur">
-    </div>
+  <!-- ❌ ERREUR 4 : input sans label -->
+  <div>
+    <input type="text" placeholder="Nom utilisateur">
+  </div>
 
-    <!-- ✅ bouton accessible clavier -->
-    <div>
-      <button type="button" onclick="alert('OK')">
-        Valider
-      </button>
-    </div>
+  <!-- ❌ ERREUR 5 : bouton non accessible clavier clairement -->
+  <div>
+    <button onclick="alert('OK')">Valider</button>
+  </div>
 
-    <!-- ✅ image avec alt -->
-    <img src="logo.png" alt="Logo de l'application SPA">
-
-  </main>
+  <!-- ❌ ERREUR 6 : image sans alt -->
+  <img src="logo.png">
 
 </body>
 </html>
